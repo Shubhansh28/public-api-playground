@@ -45,6 +45,12 @@ async function fetchDogs(count = 1) {
     gridEl.innerHTML = ''; // clear previous
     showLoader('dog-loader', ['dog-grid']);
     
+    if (count === 1) {
+        gridEl.classList.add('single-dog');
+    } else {
+        gridEl.classList.remove('single-dog');
+    }
+    
     try {
         const response = await fetch(`https://dog.ceo/api/breeds/image/random/${count}`);
         const data = await response.json();
@@ -79,6 +85,33 @@ async function fetchDogs(count = 1) {
             item.appendChild(img);
             item.appendChild(overlay);
             gridEl.appendChild(item);
+            
+            // If single dog, append details to fill space elegantly
+            if (count === 1) {
+                const dogFacts = [
+                    "Dogs' sense of smell is at least 40x better than ours.",
+                    "A dog's nose print is unique, much like a human's fingerprint.",
+                    "Greyhounds can reach speeds of up to 45 miles per hour.",
+                    "Dogs dream just like humans do! You might see them twitching in sleep.",
+                    "The Basenji is the only breed of dog that can't bark.",
+                    "A dog's tail wag communicates their mood; reaching right means happy!",
+                    "Did you know puppies have 28 teeth and adults have 42?",
+                    "Dogs can learn over 100 words and gestures."
+                ];
+                const randomFact = dogFacts[Math.floor(Math.random() * dogFacts.length)];
+                
+                const details = document.createElement('div');
+                details.className = 'single-dog-details';
+                details.innerHTML = `
+                    <h3 class="gradient-text">🐾 Did you know?</h3>
+                    <p>${randomFact}</p>
+                    <div class="breed-highlight">
+                        <span>Selected Breed:</span><br>
+                        <strong style="color:var(--primary); font-size: 1.4rem; text-transform: capitalize;">${breed}</strong>
+                    </div>
+                `;
+                gridEl.appendChild(details);
+            }
         });
         
         hideLoader('dog-loader', ['dog-grid']);
