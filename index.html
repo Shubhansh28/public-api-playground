@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public API Playground</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo gradient-text">Public API Playground</div>
+        <ul class="nav-links">
+            <li><button onclick="showSection('dog-section')" class="nav-btn active" id="btn-dog-section">🐶 Dog</button></li>
+            <li><button onclick="showSection('joke-section')" class="nav-btn" id="btn-joke-section">😂 Joke</button></li>
+            <li><button onclick="showSection('user-section')" class="nav-btn" id="btn-user-section">👤 User</button></li>
+            <li><button onclick="showSection('users-directory-section')" class="nav-btn" id="btn-users-directory-section">👥 Directory</button></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <!-- Section 1: Dog API -->
+        <section class="api-section active-section" id="dog-section">
+            <div class="card dog-card glass-panel">
+                <div class="section-header">
+                    <h2 class="gradient-text">🐶 Random Dog Generator</h2>
+                    <span class="api-badge">Dog CEO API</span>
+                </div>
+                <div class="content dog-content">
+                    <div id="dog-loader" class="loader"></div>
+                    <div class="dog-grid" id="dog-grid" style="display: none;">
+                        <!-- Images and labels injected here -->
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-gradient fancy-hover" onclick="fetchDogs(1)">Get 1 Dog</button>
+                    <button class="btn btn-gradient fancy-hover" onclick="fetchDogs(6)">Fetch 6 Dogs</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Joke API -->
+        <section class="api-section" id="joke-section">
+            <div class="card glass-panel">
+                <div class="section-header">
+                    <h2 class="gradient-text">😂 Random Joke</h2>
+                    <span class="api-badge">Official Joke API</span>
+                </div>
+                <div class="content joke-content">
+                    <div class="joke-container">
+                        <p id="joke-setup" class="setup">Loading a funny setup...</p>
+                        <p id="joke-punchline" class="punchline">...</p>
+                    </div>
+                </div>
+                <button class="btn btn-gradient fancy-hover" onclick="fetchJoke()">Tell Me Another</button>
+            </div>
+        </section>
+
+        <!-- Section 3: Random User API -->
+        <section class="api-section" id="user-section">
+            <div class="card glass-panel">
+                <div class="section-header">
+                    <h2 class="gradient-text">👤 Random User Profile</h2>
+                    <span class="api-badge">RandomUser.me</span>
+                </div>
+                <div class="content user-content">
+                    <div class="user-profile">
+                        <div class="photo-wrapper">
+                            <img id="user-photo" src="" alt="User Photo" style="display: none;">
+                            <div id="user-loader" class="loader"></div>
+                        </div>
+                        <div class="user-details">
+                            <h3 id="user-name" class="gradient-text">Loading...</h3>
+                            <p class="email" id="user-email">...</p>
+                            <p class="country" id="user-country">...</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-gradient fancy-hover" onclick="fetchRandomUser()">Generate New User</button>
+            </div>
+        </section>
+
+        <!-- Section 4: JSONPlaceholder Users -->
+        <section class="api-section" id="users-directory-section">
+            <div class="card directory-card glass-panel">
+                <div class="section-header">
+                    <h2 class="gradient-text">👥 Users Directory</h2>
+                    <span class="api-badge">JSONPlaceholder API</span>
+                </div>
+                <div class="content directory-content">
+                    <div id="directory-loader" class="loader"></div>
+                    <div class="users-grid" id="users-grid">
+                        <!-- User cards will be injected here -->
+                    </div>
+                </div>
+                <button class="btn btn-gradient fancy-hover" onclick="fetchUsersDirectory()">Refresh Directory</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
